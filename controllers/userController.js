@@ -77,3 +77,4 @@ exports.loginController = async (req, res) => {
         res.status(500).json("Server error during login")
     }
 }
+

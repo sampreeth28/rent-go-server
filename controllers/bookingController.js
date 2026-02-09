@@ -70,8 +70,8 @@ exports.getAllBookings = async (req, res) => {
   try {
 
     const bookings = await Booking.find()
-      .populate("userId", "username email")
-      .populate("carId", "name imageURL pricePerDay isAvailable")
+      .populate("userId", "username email licenseImage")
+      .populate("carId", "name imageURL licenseImage pricePerDay isAvailable")
       .sort({ createdAt: -1 });
 
     res.status(200).json(bookings);
@@ -132,9 +132,18 @@ exports.approveBooking = async (req, res) => {
 exports.rejectBooking = async (req, res) => {
   try {
 
+    const { reason } = req.body;
+
+    if (!reason) {
+      return res.status(400).json("Rejection reason required");
+    }
+
     const booking = await Booking.findByIdAndUpdate(
       req.params.id,
-      { status: "REJECTED" },
+      {
+        status: "REJECTED",
+        rejectReason: reason,
+      },
       { new: true }
     );
 
@@ -142,15 +151,18 @@ exports.rejectBooking = async (req, res) => {
       return res.status(404).json("Booking not found");
     }
 
-    res.status(200).json("Booking rejected");
+    res.status(200).json({
+      message: "Booking rejected with reason",
+      booking,
+    });
 
   } catch (error) {
-
     console.error("Reject Error:", error);
 
     res.status(500).json("Reject failed");
   }
 };
+
 
 
 
@@ -197,5 +209,43 @@ exports.getAdminStats = async (req, res) => {
     console.error("Admin Stats Error:", error);
 
     res.status(500).json("Failed to fetch admin stats");
+  }
+};
+
+// ================= CANCEL BOOKING (USER) =================
+
+exports.cancelBooking = async (req, res) => {
+  try {
+    const bookingId = req.params.id;
+
+    // Find booking
+    const booking = await Booking.findById(bookingId);
+
+    if (!booking) {
+      return res.status(404).json("Booking not found");
+    }
+
+    // Only allow cancel if not rejected
+    if (booking.status === "REJECTED") {
+      return res.status(400).json("Cannot cancel rejected booking");
+    }
+
+    // Update booking status
+    booking.status = "CANCELLED";
+    await booking.save();
+
+    // Make car available again
+    await Car.findByIdAndUpdate(booking.carId, {
+      isAvailable: true,
+    });
+
+    res.status(200).json({
+      message: "Booking cancelled successfully",
+    });
+
+  } catch (error) {
+    console.error("Cancel Booking Error:", error);
+
+    res.status(500).json("Cancel failed");
   }
 };

@@ -1,10 +1,17 @@
 const express = require("express");
 const router = express.Router();
+const {
+  cancelBooking,
+} = require("../controllers/bookingController");
+
 
 const bookingController = require("../controllers/bookingController");
 
 // Create booking (User)
 router.post("/create-booking", bookingController.createBooking);
+
+// Cancel booking (User)
+router.put("/cancel-booking/:id", cancelBooking);
 
 // Get all bookings (Admin)
 router.get("/admin/bookings", bookingController.getAllBookings);

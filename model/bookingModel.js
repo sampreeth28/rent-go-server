@@ -36,9 +36,15 @@ const bookingSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["PENDING", "CONFIRMED", "REJECTED"],
+      enum: ["PENDING", "CONFIRMED", "REJECTED", "CANCELLED"], // ✅ ADD
       default: "PENDING",
     },
+
+    rejectReason: {
+      type: String,
+      default: "",
+    },
+
   },
   { timestamps: true }
 );

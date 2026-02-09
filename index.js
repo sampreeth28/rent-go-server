@@ -1,34 +1,47 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-require('./config/db');
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+require("./config/db");
+const path = require("path");
 
-const userRoutes = require('./routes/routing');
-const carRoutes = require('./routes/carRouting');
-const bookingRoutes = require('./routes/bookingRoutes'); // ✅ ADD
+const userRoutes = require("./routes/routing");
+const carRoutes = require("./routes/carRouting");
+const bookingRoutes = require("./routes/bookingRoutes");
+const uploadRoutes = require("./routes/uploadRoutes"); // ✅ ADD
 
 const RentServer = express();
 
 // Enable CORS
-RentServer.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
+RentServer.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 
 // Body parser
 RentServer.use(express.json());
 RentServer.use(express.urlencoded({ extended: true }));
 
+// ✅ STATIC FILES (MUST BE BEFORE ROUTES)
+RentServer.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
+
 // Routes
 RentServer.use(userRoutes);
 RentServer.use(carRoutes);
-RentServer.use(bookingRoutes); // ✅ ADD
+RentServer.use(bookingRoutes);
+RentServer.use(uploadRoutes); // ✅ ADD
 
 // Home route
-RentServer.get('/', (req, res) => {
-  res.status(200).send('<h1>Rent&go Server Started on PORT 3000...</h1>');
+RentServer.get("/", (req, res) => {
+  res
+    .status(200)
+    .send("<h1>Rent&go Server Started on PORT 3000...</h1>");
 });
 
 const PORT = 3000;
