@@ -34,6 +34,17 @@ const bookingSchema = new mongoose.Schema(
       required: true,
     },
 
+    paymentId: {
+      type: String,
+    },
+
+    paymentStatus: {
+      type: String,
+      enum: ['pending', 'completed', 'failed'],
+      default: 'pending'
+    },
+
+
     status: {
       type: String,
       enum: ["PENDING", "CONFIRMED", "REJECTED", "CANCELLED"], // ✅ ADD

@@ -1,39 +1,33 @@
-const express = require("express");
+// backend/routes/bookingRoutes.js
+const express = require('express');
 const router = express.Router();
-const {
-  cancelBooking,
-} = require("../controllers/bookingController");
+const bookingController = require('../controllers/bookingController');
 
+// Create booking (after payment)
+router.post('/create-booking', bookingController.createBooking);
 
-const bookingController = require("../controllers/bookingController");
+// Get all bookings (admin)
+router.get('/all-bookings', bookingController.getAllBookings);
 
-// Create booking (User)
-router.post("/create-booking", bookingController.createBooking);
+// Get pending bookings (admin)
+router.get('/pending-bookings', bookingController.getPendingBookings);
 
-// Cancel booking (User)
-router.put("/cancel-booking/:id", cancelBooking);
+// Get user bookings
+router.get('/user-bookings/:userId', bookingController.getUserBookings);
 
-// Get all bookings (Admin)
-router.get("/admin/bookings", bookingController.getAllBookings);
+// Get booking details
+router.get('/booking/:bookingId', bookingController.getBookingDetails);
 
-// Approve booking
-router.put("/approve-booking/:id", bookingController.approveBooking);
+// Approve booking (admin)
+router.put('/approve-booking/:id', bookingController.approveBooking);
 
-// Reject booking
-router.put("/reject-booking/:id", bookingController.rejectBooking);
+// Reject booking (admin)
+router.put('/reject-booking/:id', bookingController.rejectBooking);
 
+// Cancel booking (user)
+router.put('/cancel-booking/:id', bookingController.cancelBooking);
 
-// Get bookings of logged in user
-router.get(
-  "/user/bookings/:userId",
-  bookingController.getUserBookings
-);
-
-// ================= ADMIN STATS =================
-router.get("/admin/stats", bookingController.getAdminStats);
-
-module.exports = router;
-
-
+// Admin stats
+router.get('/admin-stats', bookingController.getAdminStats);
 
 module.exports = router;

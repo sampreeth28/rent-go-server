@@ -161,3 +161,44 @@ exports.addBooking = async (req, res) => {
     res.status(500).json({ message: "Error adding booking", error: error.message });
   }
 };
+
+// payment
+// exports.carPaymentController = async(req,res)=>{
+//   console.log("Inside carPaymentController");
+//   // const { name, brand, type, pricePerDay, location, imageURL, about, fuelType, seats, _id } = req.body;
+//   const usermail = req.payload
+//   const {id} = req.params
+//   try {
+//     const carDetails = await cars.findById({_id:id})
+//     carDetails.userId = usermail
+//     await carDetails.save()
+//     const { name, brand, type, pricePerDay, location, imageURL, about, fuelType, seats, _id }=carDetails
+//     // checkout
+//     const line_items = [{
+//       price_data:{
+//         currency: "usd",
+//         product_data:{
+//               name: name,
+//               description:`${brand} | ${type}`,
+//               metadata:{
+//                 name,brand,type,pricePerDay,imageURL
+//               }
+//             },
+//             unit_amount:Math.round(booking.totalPrice*100)
+//       },
+//       quantity:1
+//     }]
+//     const session = await stripe.checkout.sessions.create({
+//       line_items,
+//       mode: 'payment',
+//       success_url: 'http://localhost:5173/user/pysuccess',
+//       cancel_url: 'http://localhost:5173/user/pyfailed',
+//       payment_method_types:["card"]
+//     });
+//     console.log(session);
+//     res.status(200).json({checkoutURL:session.url})
+//   } catch (error) {
+//     console.log(error);
+//     res.status(500).json(error)
+//   }
+// }

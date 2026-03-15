@@ -1,10 +1,14 @@
-// const express = require("express");
-// const router = express.Router();
+// backend/routes/paymentRoutes.js
+const express = require('express');
+const router = express.Router();
+const paymentController = require('../controllers/paymentController');
 
-// const {
-//   createPaymentIntent,
-// } = require("../controllers/paymentController");
+// Payment routes
+router.post('/create-payment-intent', paymentController.createPaymentIntent);
+router.post('/confirm-payment', paymentController.confirmPayment);
+router.get('/payment-status/:paymentIntentId', paymentController.getPaymentStatus);
 
-// router.post("/create-payment-intent", createPaymentIntent);
+// Webhook (optional)
+router.post('/webhook', express.raw({ type: 'application/json' }), paymentController.handleWebhook);
 
-// module.exports = router;
+module.exports = router;

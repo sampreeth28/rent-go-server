@@ -6,9 +6,9 @@ const path = require("path");
 
 const userRoutes = require("./routes/routing");
 const carRoutes = require("./routes/carRouting");
-const bookingRoutes = require("./routes/bookingRoutes");
 const uploadRoutes = require("./routes/uploadRoutes"); // ✅ ADD
-
+const paymentRoutes = require("./routes/paymentRoutes");
+const bookingRoutes = require('./routes/bookingRoutes');
 const RentServer = express();
 
 // Enable CORS
@@ -34,8 +34,9 @@ RentServer.use(
 // Routes
 RentServer.use(userRoutes);
 RentServer.use(carRoutes);
-RentServer.use(bookingRoutes);
 RentServer.use(uploadRoutes); // ✅ ADD
+RentServer.use('/api/bookings', bookingRoutes);
+RentServer.use('/api/payment', paymentRoutes);
 
 // Home route
 RentServer.get("/", (req, res) => {
