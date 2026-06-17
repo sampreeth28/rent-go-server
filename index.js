@@ -14,7 +14,10 @@ const RentServer = express();
 // Enable CORS
 RentServer.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+    "http://localhost:5173",
+    "https://rent-go-frontend-1bcv.vercel.app"
+  ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
